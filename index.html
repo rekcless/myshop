@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toko Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5EF;--card:#fff;--ink:#14231D;--mute:#5B6B63;--line:#DCE6DE;--leaf:#1F5C45;--sun:#FFC94A;--on:#fff;--bad:#B3261E;--soft:#E3EEE5;--sh:0 8px 24px rgba(20,35,29,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1A15;--card:#17261F;--ink:#EAF2EC;--mute:#9DB0A5;--line:#243830;--leaf:#5FD3A0;--on:#0F1A15;--bad:#FF8A80;--soft:#1D3128;--sh:0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:68px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;text-decoration:none;color:inherit;margin-right:auto}
+.search{flex:1;max-width:340px}
+.btn{background:var(--leaf);color:var(--on);padding:10px 18px;border-radius:99px;font-weight:700;text-decoration:none;display:inline-block;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn b{background:var(--sun);color:#14231D;border-radius:99px;padding:0 8px;margin-left:6px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.hero{margin:24px 0;background:var(--leaf);color:var(--on);border-radius:32px;padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1;font-weight:800;max-width:15ch}
+.hero p{max-width:42ch;font-size:18px;opacity:.9;margin:14px 0 22px}
+.hero .btn{background:var(--sun);color:#14231D}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--sun);opacity:.9}
+.hero::before{content:"";position:absolute;right:90px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:color-mix(in srgb,var(--on) 25%,transparent)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.chip{padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:56px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;text-align:left}
+.p:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.pic{border-radius:16px;aspect-ratio:1;display:grid;place-items:center;font:800 64px "Bricolage Grotesque",sans-serif;overflow:hidden;color:#14231D;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;left:8px;background:var(--bad);color:#fff;font:700 12px "DM Sans";padding:2px 10px;border-radius:99px}
+.p h3{font-size:18px;margin:12px 4px 0}.p small{color:var(--mute);margin:0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 2px;margin-top:auto}
+.add{background:var(--leaf);color:var(--on);width:40px;height:40px;border-radius:50%;font-size:22px}
+.note{color:var(--mute);padding:30px 0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+dialog{border:0;border-radius:28px;padding:0;background:var(--bg);color:var(--ink);width:min(720px,94vw);box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+.dg h2{font-size:30px}.dg .pr{font:800 26px "Bricolage Grotesque";margin:8px 0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:21;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:18px;overflow:auto}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.it,.tr{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.m{flex:1;min-width:0}.it small,.tr small{color:var(--mute)}
+.q{display:flex;align-items:center;gap:8px}.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.th{width:46px;height:46px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-weight:800;flex:none;color:#14231D}.th img{width:100%;height:100%;object-fit:cover}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:12px 0}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}.full{grid-column:1/-1}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin:0 0 18px}
+.msg{color:var(--bad);min-height:1.3em;margin:6px 0 0}
+.adm{display:grid;grid-template-columns:200px 1fr;gap:24px;margin:24px 0 56px}
+.side{display:grid;gap:6px;align-content:start;position:sticky;top:90px}
+.side button{text-align:left;padding:11px 16px;border-radius:14px;font-weight:500}
+.side button[aria-current=true]{background:var(--leaf);color:var(--on);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}.stat b{display:block;font:800 30px "Bricolage Grotesque"}.stat span{color:var(--mute);font-size:14px}
+.bd{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:700}
+.ann{background:var(--ink);color:var(--bg);text-align:center;padding:8px 16px;font-size:14px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 28px}
+.trust>div{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.trust i{font-style:normal;font-size:22px;background:var(--soft);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.trust b{display:block;font-size:15px}.trust span{color:var(--mute);font-size:13px}
+.heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:var(--card);font-size:18px;display:grid;place-items:center;color:var(--bad)}
+.tag.f{top:auto;bottom:8px;background:var(--sun);color:#14231D}
+.sk{height:300px;border-radius:24px;background:linear-gradient(90deg,var(--soft),var(--card),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:40;font-weight:500}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bars{display:flex;gap:10px;align-items:flex-end;height:150px}
+.bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--mute)}
+.bars i{width:100%;background:var(--leaf);border-radius:8px 8px 4px 4px;min-height:3px}
+h2.sec{font-size:26px;margin:6px 0 14px}
+[hidden]{display:none!important}
+@media(max-width:760px){.adm{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto}.side button{white-space:nowrap}.dg{grid-template-columns:1fr}.search{max-width:none}.bar .btn.alt{display:none}.hero::after{opacity:.4}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ann" id="ann" hidden></div>
+<header><div class="wrap bar">
+<a class="logo" href="#" id="logo">Toko</a>
+<input class="search" id="q" type="search" placeholder="Cari produk" aria-label="Cari produk">
+<a class="btn alt" href="#admin" id="adminLink">Admin</a>
+<button class="btn" id="openCart" aria-label="Buka keranjang">Keranjang<b id="count">0</b></button>
+</div></header>
+
+<main class="wrap" id="shop">
+<section class="hero"><h1 id="tag">Belanja simpel, tampil modern.</h1><p>Pilih produk, isi data pengiriman, lalu pesan lewat WhatsApp.</p><a class="btn" href="#produk" id="goP">Lihat produk</a></section>
+<div class="trust"><div><i>💬</i><p style="margin:0"><b>Checkout via WhatsApp</b><span>Isi data, pesanan langsung terkirim</span></p></div><div><i>📦</i><p style="margin:0"><b>Stok selalu terbaru</b><span>Yang habis tidak bisa dipesan</span></p></div><div id="tfree" hidden><i>🚚</i><p style="margin:0"><b>Gratis ongkir</b><span id="tfs"></span></p></div></div>
+<h2 class="sec">Semua produk</h2>
+<div class="tools" id="produk"><div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+<select id="sort" aria-label="Urutkan"><option value="new">Terbaru</option><option value="lo">Harga terendah</option><option value="hi">Harga tertinggi</option></select></div>
+<div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+</main>
+
+<main class="wrap" id="admin" hidden>
+<section class="panel" id="loginBox" style="max-width:420px;margin:40px auto"><h2 style="font-size:26px">Masuk admin</h2>
+<div class="f" style="grid-template-columns:1fr;margin-top:14px"><label>Email<input id="em" type="email" autocomplete="username"></label><label>Kata sandi<input id="pw" type="password" autocomplete="current-password"></label><button class="btn" id="login">Masuk</button></div><p class="msg" id="loginMsg" role="alert"></p></section>
+<div class="adm" id="dash" hidden>
+<nav class="side" id="side" aria-label="Menu admin"></nav>
+<div>
+<section data-v="ringkasan"><h1 style="font-size:32px;margin-bottom:16px">Ringkasan</h1><div class="stats" id="stats"></div><div class="panel"><h2 style="font-size:20px;margin-bottom:12px">Penjualan 7 hari terakhir</h2><div class="bars" id="chart"></div></div><div class="panel" id="recent"></div></section>
+<section data-v="produk" hidden>
+<form class="panel f" id="pf"><h2 class="full" style="font-size:22px" id="pTitle">Tambah produk</h2>
+<label>Nama produk<input id="pn" required maxlength="80"></label><label>Harga (Rp)<input id="pp" type="number" min="0" step="500" required></label>
+<label>Kategori<select id="pc" required></select></label><label>Stok<input id="ps" type="number" min="0" value="10" required></label>
+<label>Harga coret (opsional)<input id="po" type="number" min="0" step="500"></label><label>URL gambar (https)<input id="pi" type="url"></label>
+<label class="full">Deskripsi<textarea id="pd" rows="3" maxlength="400"></textarea></label><label class="full" style="display:flex;gap:8px;align-items:center"><input id="pf2" type="checkbox" style="width:auto"> Tampilkan sebagai produk unggulan</label>
+<div class="full" style="display:flex;gap:8px"><button class="btn" type="submit">Simpan produk</button><button class="btn alt" type="button" id="pcancel" hidden>Batal</button></div><p class="msg full" id="pmsg" role="alert"></p></form>
+<div class="panel" id="plist"></div></section>
+<section data-v="kategori" hidden><form class="panel f" id="cf"><h2 class="full" style="font-size:22px">Tambah kategori</h2><label class="full">Nama kategori<input id="cn" required maxlength="40"></label><div class="full"><button class="btn" type="submit">Simpan kategori</button></div><p class="msg full" id="cmsg" role="alert"></p></form><div class="panel" id="clist"></div></section>
+<section data-v="pesanan" hidden><div style="margin-bottom:12px"><button class="btn alt sm" id="exp">Unduh CSV</button></div><div class="panel" id="olist"></div></section>
+<section data-v="pengaturan" hidden><form class="panel f" id="sf"><h2 class="full" style="font-size:22px">Pengaturan toko</h2>
+<label>Nama toko<input id="sn" required maxlength="40"></label><label>Nomor WhatsApp (62...)<input id="sw" required pattern="[0-9]{8,15}" inputmode="numeric"></label>
+<label class="full">Judul banner<input id="st" maxlength="80"></label><label>Info gratis ongkir (Rp)<input id="sg" type="number" min="0" step="1000"></label><label>Instagram (tanpa @)<input id="si" maxlength="30"></label><label class="full">Pengumuman di atas toko (opsional)<input id="sa" maxlength="120" placeholder="Contoh: Diskon 10% sampai Minggu!"></label>
+<div class="full"><button class="btn" type="submit">Simpan pengaturan</button></div><p class="msg full" id="smsg" role="status"></p></form></section>
+</div></div>
+</main>
+
+<footer><div class="wrap" id="foot">Pesanan diproses lewat WhatsApp</div></footer>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:24px">Keranjang</h2><button id="closeCart" aria-label="Tutup keranjang" style="font-size:28px;width:40px;height:40px">×</button></div>
+<div id="items" style="flex:1;margin:10px 0"></div>
+<div class="tot"><span>Total</span><span id="total">Rp0</span></div>
+<form id="co" class="f" style="grid-template-columns:1fr">
+<label>Nama<input id="cname" required maxlength="60" autocomplete="name"></label>
+<label>No. HP<input id="cphone" required inputmode="tel" maxlength="20" autocomplete="tel"></label>
+<label>Alamat lengkap<textarea id="caddr" required rows="2" maxlength="250" autocomplete="street-address"></textarea></label>
+<button class="btn" id="cbtn">Pesan via WhatsApp</button><p class="msg" id="comsg" role="alert"></p></form>
+</aside>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,setDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDTn3PnELLc4VLgP-U6_g61Sh6HVHzZeSI",authDomain:"shop-e5d62.firebaseapp.com",projectId:"shop-e5d62",storageBucket:"shop-e5d62.firebasestorage.app",messagingSenderId:"5267806240",appId:"1:5267806240:web:2162e6a364c2d38abd8445"};
+
+const $=s=>document.querySelector(s);
+const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const tint=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 60% 80%)`};
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x in e?e[x]=v:e.setAttribute(x,v);k.forEach(c=>e.append(c));return e};
+const pic=(p,cls)=>{const d=el("div",{className:cls});d.style.background=tint(p.name||"?");
+ if(/^https:\/\//.test(p.image||""))d.append(el("img",{src:p.image,alt:p.name,loading:"lazy"}));else d.textContent=(p.name||"?")[0].toUpperCase();
+ if(cls==="pic"&&p.old>p.price)d.append(el("span",{className:"tag"},"-"+Math.round(100-p.price/p.old*100)+"%"));if(cls==="pic"&&p.feat)d.append(el("span",{className:"tag f"},"Unggulan"));return d};
+const confirmBtn=(b,fn)=>{b.onclick=()=>{if(b.dataset.ok){fn()}else{const t=b.textContent;b.dataset.ok=1;b.textContent="Yakin?";setTimeout(()=>{delete b.dataset.ok;b.textContent=t},3000)}}};
+
+let products=[],cats=[],orders=[],cat="Semua",term="",sort="new",cart={},user=null,editId=null,view="ringkasan";
+let S={name:"Toko",wa:"",tagline:"Belanja simpel, tampil modern.",free:0,ann:"",ig:""};
+let wish=[],ready=false,toastT;try{wish=JSON.parse(localStorage.getItem("wish")||"[]")}catch(e){}
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),1800)};
+const withHeart=p=>{const d=pic(p,"pic"),h=el("button",{className:"heart",textContent:wish.includes(p.id)?"♥":"♡"});h.setAttribute("aria-label","Favorit "+p.name);h.setAttribute("aria-pressed",wish.includes(p.id));
+ h.onclick=e=>{e.stopPropagation();wish=wish.includes(p.id)?wish.filter(x=>x!==p.id):[...wish,p.id];try{localStorage.setItem("wish",JSON.stringify(wish))}catch(x){}drawShop()};d.append(h);return d};
+try{cart=JSON.parse(localStorage.getItem("cart")||"{}")}catch(e){}
+const saveCart=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}};
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+onSnapshot(query(collection(db,"products"),orderBy("createdAt","desc")),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;drawAll()},()=>$("#grid").replaceChildren(el("p",{className:"note"},"Data belum bisa dimuat.")));
+onSnapshot(collection(db,"categories"),s=>{cats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.name.localeCompare(b.name));ready?drawAll():drawAdmin()});
+onSnapshot(doc(db,"settings","store"),s=>{if(s.exists())S={...S,...s.data()};drawSettings()});
+let unsubO=null;
+
+/* ---------- Toko ---------- */
+function drawSettings(){
+ document.title=S.name;$("#logo").textContent=S.name;$("#tag").textContent=S.tagline;
+ $("#foot").replaceChildren(`${S.name} · Pesanan diproses lewat WhatsApp`+(S.free?` · Gratis ongkir di atas ${rp(S.free)}`:""),...(S.ig?[" · ",el("a",{href:"https://instagram.com/"+S.ig,target:"_blank",rel:"noopener",style:"color:inherit"},"@"+S.ig)]:[]));
+ $("#ann").hidden=!S.ann;$("#ann").textContent=S.ann||"";$("#tfree").hidden=!S.free;$("#tfs").textContent="Untuk belanja di atas "+rp(S.free);$("#sa").value=S.ann||"";$("#si").value=S.ig||"";
+ $("#sn").value=S.name;$("#sw").value=S.wa;$("#st").value=S.tagline;$("#sg").value=S.free||"";
+}
+function shown(){let l=products.filter(p=>(cat==="Semua"||(cat==="Favorit"?wish.includes(p.id):p.category===cat))&&p.name.toLowerCase().includes(term));
+ if(sort==="new")l.sort((a,b)=>(b.feat?1:0)-(a.feat?1:0));if(sort==="lo")l.sort((a,b)=>a.price-b.price);if(sort==="hi")l.sort((a,b)=>b.price-a.price);return l}
+function addCart(p,n=1){cart[p.id]=Math.min((cart[p.id]||0)+n,p.stock);drawCart();toast(p.name+" masuk keranjang")}
+function drawShop(){
+ $("#chips").replaceChildren(...["Semua","Favorit",...cats.map(c=>c.name)].map(n=>{const b=el("button",{className:"chip",textContent:n});b.setAttribute("aria-pressed",n===cat);b.onclick=()=>{cat=n;drawShop()};return b}));
+ const l=shown();
+ $("#grid").replaceChildren(...(l.length?l.map(p=>{
+  const add=el("button",{className:"add",textContent:"+",disabled:!(p.stock>0)});add.setAttribute("aria-label","Tambah "+p.name);add.onclick=e=>{e.stopPropagation();addCart(p)};
+  const c=el("article",{className:"p",tabIndex:0,role:"button"},withHeart(p),el("h3",{},p.name),el("small",{},p.category||""),
+   el("div",{className:"row"},el("div",{},el("b",{},rp(p.price)),p.old>p.price?el("small",{style:"text-decoration:line-through;margin-left:6px"},rp(p.old)):""),p.stock>0?add:el("small",{},"Habis")));
+  c.onclick=()=>detail(p);c.onkeydown=e=>{if(e.key==="Enter")detail(p)};return c}):[el("p",{className:"note"},"Produk tidak ditemukan.")]));
+}
+function detail(p){
+ const add=el("button",{className:"btn",textContent:p.stock>0?"Tambah ke keranjang":"Stok habis",disabled:!(p.stock>0)});add.onclick=()=>{addCart(p);$("#dlg").close();open(true)};
+ const x=el("button",{className:"btn alt",textContent:"Tutup"});x.onclick=()=>$("#dlg").close();
+ $("#dlg").replaceChildren(el("div",{className:"dg"},pic(p,"pic"),el("div",{},el("small",{style:"color:var(--mute)"},p.category||""),el("h2",{},p.name),
+  el("div",{className:"pr"},rp(p.price)),el("p",{style:"color:var(--mute)"},p.desc||"Belum ada deskripsi."),el("p",{},el("small",{},"Stok: "+p.stock)),el("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},add,x))));
+ $("#dlg").showModal();
+}
+$("#dlg").onclick=e=>{if(e.target===$("#dlg"))$("#dlg").close()};
+$("#q").oninput=e=>{term=e.target.value.trim().toLowerCase();if(location.hash==="#admin")location.hash="";drawShop()};
+$("#sort").onchange=e=>{sort=e.target.value;drawShop()};
+
+let total=0,lines=[];
+function drawCart(){
+ let n=0;total=0;lines=[];
+ const rows=Object.keys(cart).map(id=>{const p=products.find(x=>x.id===id);if(!p)return null;const q=Math.min(cart[id],p.stock);if(q<=0)return null;n+=q;total+=q*p.price;lines.push({id,name:p.name,price:p.price,qty:q});
+  const m=el("button",{textContent:"−"}),a=el("button",{textContent:"+"});m.setAttribute("aria-label","Kurangi");a.setAttribute("aria-label","Tambah");
+  m.onclick=()=>{if(--cart[id]<=0)delete cart[id];drawCart()};a.onclick=()=>addCart(p);
+  return el("div",{className:"it"},pic(p,"th"),el("div",{className:"m"},el("b",{},p.name),el("br"),el("small",{},rp(p.price))),el("div",{className:"q"},m,el("span",{},String(q)),a))}).filter(Boolean);
+ $("#items").replaceChildren(...(rows.length?rows:[el("p",{className:"note"},"Keranjang masih kosong.")]));
+ $("#count").textContent=n;$("#total").textContent=rp(total);$("#cbtn").disabled=!n;saveCart();
+}
+$("#co").onsubmit=async e=>{e.preventDefault();if(!lines.length)return;$("#comsg").textContent="";$("#cbtn").disabled=true;
+ const o={name:$("#cname").value.trim(),phone:$("#cphone").value.trim(),address:$("#caddr").value.trim(),items:lines,total,status:"baru",createdAt:serverTimestamp()};
+ let msg=`Halo ${S.name}, saya mau pesan:\n`+lines.map(l=>`- ${l.name} x${l.qty}`).join("\n")+`\nTotal: ${rp(total)}\n\nNama: ${o.name}\nHP: ${o.phone}\nAlamat: ${o.address}`;
+ try{await addDoc(collection(db,"orders"),o)}catch(err){$("#comsg").textContent="Pesanan belum tercatat, tapi kamu tetap bisa lanjut lewat WhatsApp."}
+ cart={};drawCart();
+ if(S.wa)location.href=`https://wa.me/${S.wa}?text=${encodeURIComponent(msg)}`;else $("#comsg").textContent="Nomor WhatsApp toko belum diatur.";};
+const open=v=>document.body.classList.toggle("open",v);
+$("#openCart").onclick=()=>open(true);$("#closeCart").onclick=()=>open(false);$("#scrim").onclick=()=>open(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+
+/* ---------- Admin ---------- */
+const MENU=[["ringkasan","Ringkasan"],["produk","Produk"],["kategori","Kategori"],["pesanan","Pesanan"],["pengaturan","Pengaturan"]];
+const ST=["baru","diproses","dikirim","selesai","batal"];
+function drawAdmin(){
+ if(!user)return;
+ $("#side").replaceChildren(...MENU.map(([k,t])=>{const b=el("button",{textContent:t+(k==="pesanan"&&orders.filter(o=>o.status==="baru").length?` (${orders.filter(o=>o.status==="baru").length})`:"")});if(k===view)b.setAttribute("aria-current","true");b.onclick=()=>{view=k;drawAdmin()};return b}),(()=>{const o=el("button",{textContent:"Keluar",style:"color:var(--bad)"});o.onclick=()=>signOut(auth);return o})());
+ document.querySelectorAll("[data-v]").forEach(s=>s.hidden=s.dataset.v!==view);
+ const low=products.filter(p=>p.stock<=5),done=orders.filter(o=>o.status==="selesai").reduce((a,o)=>a+o.total,0);
+ $("#stats").replaceChildren(...[["Produk",products.length],["Kategori",cats.length],["Stok menipis",low.length],["Pesanan baru",orders.filter(o=>o.status==="baru").length],["Omzet selesai",rp(done)]].map(([l,v])=>el("div",{className:"stat"},el("b",{},String(v)),el("span",{},l))));
+ {const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);return d}),sum=days.map(d=>orders.filter(o=>o.status!=="batal"&&o.createdAt?.toDate&&o.createdAt.toDate().toDateString()===d.toDateString()).reduce((a,o)=>a+o.total,0)),mx=Math.max(...sum,1);
+ $("#chart").replaceChildren(...days.map((d,i)=>{const b=el("i");b.style.height=Math.round(sum[i]/mx*100)+"%";b.title=rp(sum[i]);return el("div",{},el("span",{},sum[i]?Math.round(sum[i]/1000)+"rb":""),b,el("span",{},d.toLocaleDateString("id-ID",{weekday:"short"})))}))}
+ $("#recent").replaceChildren(el("h2",{style:"font-size:20px;margin-bottom:6px"},"Perlu perhatian"),...(low.length?low.map(p=>el("div",{className:"tr"},pic(p,"th"),el("div",{className:"m"},p.name),el("span",{className:"bd"},"stok "+p.stock))):[el("p",{className:"note"},"Semua stok aman.")]));
+ $("#pc").replaceChildren(...cats.map(c=>el("option",{value:c.name,textContent:c.name})));
+ $("#plist").replaceChildren(el("h2",{style:"font-size:20px;margin-bottom:6px"},`Produk (${products.length})`),...products.map(p=>{
+  const e=el("button",{className:"btn alt sm",textContent:"Ubah"}),d=el("button",{className:"btn bad sm",textContent:"Hapus"});
+  e.onclick=()=>{editId=p.id;$("#pn").value=p.name;$("#pp").value=p.price;$("#pc").value=p.category;$("#ps").value=p.stock;$("#po").value=p.old||"";$("#pf2").checked=!!p.feat;$("#pi").value=p.image||"";$("#pd").value=p.desc||"";$("#pTitle").textContent="Ubah produk";$("#pcancel").hidden=false;scrollTo({top:0})};
+  confirmBtn(d,()=>deleteDoc(doc(db,"products",p.id)));
+  return el("div",{className:"tr"},pic(p,"th"),el("div",{className:"m"},el("b",{},p.name),el("br"),el("small",{},`${rp(p.price)} · ${p.category||"-"} · stok ${p.stock}`)),e,d)}));
+ $("#clist").replaceChildren(el("h2",{style:"font-size:20px;margin-bottom:6px"},`Kategori (${cats.length})`),...cats.map(c=>{
+  const d=el("button",{className:"btn bad sm",textContent:"Hapus"});
+  d.onclick=()=>{if(products.some(p=>p.category===c.name)){$("#cmsg").textContent=`"${c.name}" masih dipakai produk.`;return}$("#cmsg").textContent="";if(d.dataset.ok)deleteDoc(doc(db,"categories",c.id));else{d.dataset.ok=1;d.textContent="Yakin?";setTimeout(()=>{delete d.dataset.ok;d.textContent="Hapus"},3000)}};
+  return el("div",{className:"tr"},el("div",{className:"m"},c.name),d)}));
+ $("#olist").replaceChildren(el("h2",{style:"font-size:20px;margin-bottom:6px"},`Pesanan (${orders.length})`),...(orders.length?orders.map(o=>{
+  const sel=el("select",{style:"width:auto"},...ST.map(s=>el("option",{value:s,textContent:s,selected:s===o.status})));sel.onchange=()=>updateDoc(doc(db,"orders",o.id),{status:sel.value});
+  const d=el("button",{className:"btn bad sm",textContent:"Hapus"});confirmBtn(d,()=>deleteDoc(doc(db,"orders",o.id)));
+  const when=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"";
+  return el("div",{className:"tr",style:"align-items:flex-start;flex-wrap:wrap"},el("div",{className:"m"},el("b",{},`${o.name} · ${rp(o.total)}`),el("br"),el("small",{},`${when} · ${o.phone}`),el("br"),el("small",{},o.items.map(i=>`${i.name} x${i.qty}`).join(", ")),el("br"),el("small",{},o.address)),sel,d)}):[el("p",{className:"note"},"Belum ada pesanan.")]));
+}
+$("#pf").onsubmit=async e=>{e.preventDefault();$("#pmsg").textContent="";
+ if(!cats.length){$("#pmsg").textContent="Buat kategori dulu.";return}
+ const data={name:$("#pn").value.trim(),price:Number($("#pp").value),category:$("#pc").value,stock:Number($("#ps").value),old:Number($("#po").value)||0,feat:$("#pf2").checked,image:$("#pi").value.trim(),desc:$("#pd").value.trim()};
+ try{editId?await updateDoc(doc(db,"products",editId),data):await addDoc(collection(db,"products"),{...data,createdAt:serverTimestamp()});editId=null;$("#pf").reset();$("#ps").value=10;$("#pTitle").textContent="Tambah produk";$("#pcancel").hidden=true}
+ catch(err){$("#pmsg").textContent="Gagal menyimpan. Pastikan kamu masuk sebagai admin."}};
+$("#pcancel").onclick=()=>{editId=null;$("#pf").reset();$("#pTitle").textContent="Tambah produk";$("#pcancel").hidden=true};
+$("#cf").onsubmit=async e=>{e.preventDefault();$("#cmsg").textContent="";const name=$("#cn").value.trim();
+ if(cats.some(c=>c.name.toLowerCase()===name.toLowerCase())){$("#cmsg").textContent="Kategori itu sudah ada.";return}
+ try{await addDoc(collection(db,"categories"),{name});$("#cn").value=""}catch(err){$("#cmsg").textContent="Gagal menyimpan."}};
+$("#sf").onsubmit=async e=>{e.preventDefault();try{await setDoc(doc(db,"settings","store"),{name:$("#sn").value.trim(),wa:$("#sw").value.trim(),tagline:$("#st").value.trim()||S.tagline,free:Number($("#sg").value)||0,ann:$("#sa").value.trim(),ig:$("#si").value.trim().replace(/[^\w.]/g,"")});$("#smsg").style.color="var(--leaf)";$("#smsg").textContent="Pengaturan tersimpan."}catch(err){$("#smsg").style.color="var(--bad)";$("#smsg").textContent="Gagal menyimpan."}};
+$("#exp").onclick=()=>{const q=v=>{let t=String(v);if(/^[=+\-@]/.test(t))t="'"+t;return `"${t.replace(/"/g,'""')}"`};
+ const rows=[["Tanggal","Nama","HP","Alamat","Pesanan","Total","Status"],...orders.map(o=>[o.createdAt?.toDate?o.createdAt.toDate().toISOString().slice(0,16).replace("T"," "):"",o.name,o.phone,o.address,o.items.map(i=>i.name+" x"+i.qty).join("; "),o.total,o.status])];
+ el("a",{href:URL.createObjectURL(new Blob(["\ufeff"+rows.map(x=>x.map(q).join(",")).join("\n")],{type:"text/csv"})),download:"pesanan.csv"}).click()};
+$("#login").onclick=async()=>{$("#loginMsg").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(e){$("#loginMsg").textContent="Email atau kata sandi salah."}};
+$("#logout")?.addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,u=>{user=u;unsubO?.();unsubO=null;orders=[];
+ if(u)unsubO=onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));drawAdmin()},()=>{});route()});
+function route(){
+ const adm=location.hash==="#admin";
+ $("#shop").hidden=adm;$("#admin").hidden=!adm;$("#loginBox").hidden=!!user;$("#dash").hidden=!user;
+ $("#adminLink").textContent=adm?"Lihat toko":"Admin";$("#adminLink").href=adm?"#":"#admin";drawAdmin();
+}
+function drawAll(){drawShop();drawCart();drawAdmin()}
+addEventListener("hashchange",route);route();drawCart();drawSettings();
+</script>
+</body>
+</html>
